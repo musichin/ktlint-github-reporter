@@ -1,6 +1,6 @@
 package de.musichin.ktlint.reporter.github
 
-import com.pinterest.ktlint.cli.reporter.core.api.ReporterProviderV2
+import io.github.ktlint.core.cli.reporter.core.api.ReporterProviderV2
 import java.io.PrintStream
 
 class GitHubReporterProvider : ReporterProviderV2<GitHubReporter> {
