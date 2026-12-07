@@ -2,15 +2,15 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
 kotlin {
     compilerOptions {
-        apiVersion.set(KotlinVersion.KOTLIN_2_0)
-        languageVersion.set(KotlinVersion.KOTLIN_2_0)
+        apiVersion.set(KotlinVersion.KOTLIN_2_5)
+        languageVersion.set(KotlinVersion.KOTLIN_2_5)
         jvmTarget.set(JvmTarget.JVM_17)
         freeCompilerArgs.add("-Xjdk-release=17")
     }
@@ -36,7 +36,7 @@ tasks.test {
 }
 
 kover {
-    useJacoco("0.8.15")
+    useJacoco("0.8.16")
     reports {
         total {
             xml { onCheck = true }

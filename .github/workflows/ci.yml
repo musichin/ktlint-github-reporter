@@ -27,9 +27,7 @@ jobs:
           cache-provider: basic
 
       - name: Lint check
-        uses: musichin/ktlint-check@v4
-        with:
-          ktlint-version: 1.8.0
+        uses: musichin/ktlint-check@v4.1.0
 
       - name: Build with Gradle
         run: ./gradlew build
