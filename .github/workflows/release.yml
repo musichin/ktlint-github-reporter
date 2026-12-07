@@ -1,8 +1,12 @@
 name: Release
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 1.2.0'
+        required: true
+        type: string
 
 jobs:
   release:
@@ -13,6 +17,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Validate inputs
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version '$VERSION' must have the format x.y.z"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" > /dev/null; then
+            echo "::error::Tag '$VERSION' already exists"
+            exit 1
+          fi
+        env:
+          VERSION: ${{ inputs.version }}
+
+      - name: Create draft release
+        id: draft
+        run: gh release create "$VERSION" --draft --title "$VERSION" --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
 
       - name: Set up JDK
         uses: actions/setup-java@v6
@@ -25,17 +50,34 @@ jobs:
         with:
           cache-disabled: true
 
-      - name: Publish
-        run: | 
-          ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache
+      - name: Build and publish to Maven Central
+        id: maven
+        run: ./gradlew build publishAndReleaseToMavenCentral --no-configuration-cache
         env:
+          ORG_GRADLE_PROJECT_VERSION_NAME: ${{ inputs.version }}
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.SONATYPE_NEXUS_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_NEXUS_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_PRIVATE_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
-          ORG_GRADLE_PROJECT_VERSION_NAME: ${{ github.event.release.tag_name }}
 
-      - name: Upload release assets
-        run: gh release upload "$GITHUB_REF_NAME" build/libs/ktlint-github-reporter.jar build/libs/ktlint-github-reporter.jar.asc
+      - name: Attach files to draft release
+        run: gh release upload "$VERSION" build/libs/ktlint-github-reporter.jar build/libs/ktlint-github-reporter.jar.asc
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+
+      - name: Publish release
+        run: gh release edit "$VERSION" --draft=false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+
+      - name: Delete draft release
+        if: failure() && steps.draft.outcome == 'success' && steps.maven.outcome != 'success'
+        run: gh release delete "$VERSION" --yes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
