@@ -1,9 +1,9 @@
 package de.musichin.ktlint.reporter.github
 
-import com.pinterest.ktlint.cli.reporter.core.api.KtlintCliError
-import com.pinterest.ktlint.cli.reporter.core.api.KtlintCliError.Status.BASELINE_IGNORED
-import com.pinterest.ktlint.cli.reporter.core.api.KtlintCliError.Status.FORMAT_IS_AUTOCORRECTED
-import com.pinterest.ktlint.cli.reporter.core.api.ReporterV2
+import io.github.ktlint.core.cli.reporter.core.api.KtlintCliError
+import io.github.ktlint.core.cli.reporter.core.api.KtlintCliError.Status.BASELINE_IGNORED
+import io.github.ktlint.core.cli.reporter.core.api.KtlintCliError.Status.FORMAT_IS_AUTOCORRECTED
+import io.github.ktlint.core.cli.reporter.core.api.ReporterV2
 import java.io.PrintStream
 
 class GitHubReporter(

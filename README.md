@@ -68,10 +68,12 @@ Alternatively, use the [ktlint-check](https://github.com/musichin/ktlint-check) 
 ## 🔗 Compatibility
 | ktlint            | Reporter                                                                    |
 |-------------------|-----------------------------------------------------------------------------|
-| 2.x               | latest 4.x *(upcoming)*                                                     |
+| 2.x               | latest 4.x                                                                  |
 | 1.x               | latest 3.x                                                                  |
 | ≥ 0.49.0, < 1.0.0 | latest 3.0.x                                                                |
 | < 0.49.0          | see [releases](https://github.com/musichin/ktlint-github-reporter/releases) |
+
+> **ktlint 2.x:** ktlint 2.0 moved its packages from `com.pinterest.ktlint` to `io.github.ktlint.core`, so reporter versions only work with their own ktlint major version: 4.x works only with ktlint 2.x, and 3.x only with ktlint 1.x. Reporter 4.x requires Java 17 or newer, the same as ktlint 2.x.
 
 ## 🔧 Configuration Options
 | Option  | Description                                                  | Default |

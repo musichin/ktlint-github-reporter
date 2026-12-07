@@ -11,14 +11,14 @@ kotlin {
     compilerOptions {
         apiVersion.set(KotlinVersion.KOTLIN_2_0)
         languageVersion.set(KotlinVersion.KOTLIN_2_0)
-        jvmTarget.set(JvmTarget.JVM_1_8)
-        freeCompilerArgs.add("-Xjdk-release=1.8")
+        jvmTarget.set(JvmTarget.JVM_17)
+        freeCompilerArgs.add("-Xjdk-release=17")
     }
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 repositories {
@@ -26,8 +26,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.pinterest.ktlint:ktlint-cli-reporter-core:1.8.0")
-    testImplementation("com.pinterest.ktlint:ktlint-cli-reporter-core:1.8.0")
+    compileOnly("io.github.ktlint.core:ktlint-cli-reporter-core:2.0.0")
+    testImplementation("io.github.ktlint.core:ktlint-cli-reporter-core:2.0.0")
     testImplementation(kotlin("test"))
 }
 
